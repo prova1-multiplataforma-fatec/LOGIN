@@ -47,7 +47,7 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/auth",
                                 "/auth/**",
-                                "/user/save/**")
+                                "/user/save")
                         .permitAll()
                         .anyRequest()
                         .authenticated())
