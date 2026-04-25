@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: spring-auth
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/fatec
+      auto-index-creation: true
+
+server:
+  port: 8085
+
+security:
+  jwt:
+    secret: "asdfasdfasdf"
+    expiration-ms: 7200000
