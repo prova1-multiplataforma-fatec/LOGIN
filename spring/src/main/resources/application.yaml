@@ -11,5 +11,5 @@ server:
 
 security:
   jwt:
-    secret: "asdfasdfasdf"
+    secret: "ajsdfkldsajflkjsdalfhsdakjlhfjaksdhfkjlasdhfkjlhasdljkfhsadjklhfsdkjah"
     expiration-ms: 7200000
