@@ -1,6 +1,8 @@
 package io.github.fatec.spring_auth.controller;
 
 import io.github.fatec.entity.Token;
+import io.github.fatec.entity.User;
+import io.github.fatec.repository.UserRepository;
 import io.github.fatec.spring_auth.controller.adapter.AuthControllerAdapter;
 import io.github.fatec.spring_auth.controller.request.LoginRequest;
 import io.github.fatec.spring_auth.controller.response.AuthResponse;
@@ -18,16 +20,19 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthController {
 
     private final TokenSecurity tokenSecurity;
+    private final UserRepository userRepository;
 
-    public AuthController(TokenSecurity tokenSecurity) {
+    public AuthController(TokenSecurity tokenSecurity, UserRepository userRepository) {
         this.tokenSecurity = tokenSecurity;
+        this.userRepository = userRepository;
     }
 
     @ResponseStatus(HttpStatus.OK)
     @PostMapping("auth")
     public AuthResponse login(@RequestBody LoginRequest request) {
         Token token = tokenSecurity.generateToken(AuthControllerAdapter.cast(request));
-        return new AuthResponse(token.value());
+        User user = userRepository.findByUsername(request.email());
+        return new AuthResponse(user.id(), user.email(), token.value());
     }
 
     @ResponseStatus(HttpStatus.OK)
