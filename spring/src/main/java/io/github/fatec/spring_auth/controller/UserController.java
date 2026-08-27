@@ -24,6 +24,6 @@ public class UserController {
     @PostMapping("user/save")
     public UserResponse save(@RequestBody UserRequest request) {
         User save = userRepository.save(UserControllerAdapter.cast(request));
-        return new UserResponse(save.id(), save.email(), save.role());
+        return new UserResponse(save.id(), save.email(), save.roles());
     }
 }

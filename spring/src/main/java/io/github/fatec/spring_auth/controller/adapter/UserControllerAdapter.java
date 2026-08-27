@@ -15,6 +15,6 @@ public final class UserControllerAdapter {
                 null,
                 request.email(),
                 request.password(),
-            role);
+                new Roles[] { role });
     }
 }

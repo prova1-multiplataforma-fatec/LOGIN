@@ -12,6 +12,6 @@ public record UserOrm(
         @Indexed(unique = true)
         String username,
         String password,
-        Roles role
+        Roles[] roles
 ) {
 }

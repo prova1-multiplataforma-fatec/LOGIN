@@ -6,6 +6,7 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 
@@ -13,8 +14,10 @@ public record AuthUserDetails(User user) implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        Roles role = user.role() != null ? user.role() : Roles.USER;
-        return List.of(new SimpleGrantedAuthority("ROLE_" + role.name()));
+        Roles[] roles = user.roles() != null ? user.roles() : new Roles[] { Roles.USER };
+        return Arrays.stream(roles)
+                .map(role -> new SimpleGrantedAuthority("ROLE_" + role.name()))
+                .toList();
     }
 
     @Override

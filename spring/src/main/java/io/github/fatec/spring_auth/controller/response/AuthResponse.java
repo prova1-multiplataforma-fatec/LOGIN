@@ -5,5 +5,5 @@ import io.github.fatec.entity.enumerable.Roles;
 public record AuthResponse(
                 String id,
                 String username,
-                Roles role) {
+                Roles[] roles) {
 }

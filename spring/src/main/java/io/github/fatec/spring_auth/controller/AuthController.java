@@ -45,7 +45,7 @@ public class AuthController {
         Token token = tokenSecurity.generateToken(AuthControllerAdapter.cast(request));
         User user = userRepository.findByUsername(request.email());
         response.addHeader(HttpHeaders.SET_COOKIE, buildCookie(token.value(), expirationMs / 1000).toString());
-        return new AuthResponse(user.id(), user.email(), user.role());
+        return new AuthResponse(user.id(), user.email(), user.roles());
     }
 
     @ResponseStatus(HttpStatus.OK)
@@ -58,7 +58,7 @@ public class AuthController {
     @GetMapping("auth/me")
     public AuthResponse me(@AuthenticationPrincipal AuthUserDetails userDetails) {
         User user = userDetails.user();
-        return new AuthResponse(user.id(), user.email(), user.role());
+        return new AuthResponse(user.id(), user.email(), user.roles());
     }
 
     private ResponseCookie buildCookie(String value, long maxAgeSeconds) {

@@ -3,7 +3,8 @@ spring:
     name: spring-auth
   data:
     mongodb:
-      uri: mongodb://localhost:27017/fatec
+      uri: mongodb://mongouser:mongopassword@localhost:27017/fatec?authSource=admin
+      # uri: mongodb+srv://teste:teste123@newcluster.xisxqqc.mongodb.net/Fatec
       auto-index-creation: true
 
 server:
@@ -13,3 +14,4 @@ security:
   jwt:
     secret: "ajsdfkldsajflkjsdalfhsdakjlhfjaksdhfkjlasdhfkjlhasdljkfhsadjklhfsdkjah"
     expiration-ms: 7200000
+    cookie-secure: false

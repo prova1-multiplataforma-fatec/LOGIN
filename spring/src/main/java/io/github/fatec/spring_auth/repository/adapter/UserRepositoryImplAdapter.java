@@ -14,7 +14,7 @@ public final class UserRepositoryImplAdapter {
                 user.id(),
                 user.email(),
                 encoder.encode(user.password()),
-                user.role());
+                user.roles());
     }
 
     public static User cast(UserOrm orm) {
@@ -22,6 +22,6 @@ public final class UserRepositoryImplAdapter {
                 orm.id(),
                 orm.username(),
                 orm.password(),
-                orm.role());
+                orm.roles());
     }
 }
